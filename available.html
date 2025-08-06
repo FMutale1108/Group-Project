@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Library - Available Books</title>
+   <link rel="stylesheet" href="Styles.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+    h1 {
+      text-align: center;
+    }
+    .books-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+    .book {
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      width: 180px;
+      padding: 10px;
+      text-align: center;
+    }
+    .book img {
+      width: 120px;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 4px;
+    }
+    .book h4 {
+      margin: 10px 0 5px;
+      font-size: 16px;
+    }
+    .book p {
+      font-size: 14px;
+      color: #555;
+    }
+    .borrow-btn {
+      margin-top: 10px;
+      padding: 6px 10px;
+      background-color: #28a745;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+    .borrow-btn:disabled {
+      background-color: #888;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body>
+   <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="available.html">Available Books</a></li>
+      <li><a href="Borrowed.html">Borrowed Books</a></li>
+      <li><a href="Registration.html">Register / Chat</a></li>
+    </ul>
+  </nav>
+
+  <h1>Available Books</h1>
+  <div class="books-container" id="books-container">
+    <!-- Books will be inserted here -->
+  </div>
+
+  <script>
+    const books = [
+      {
+        title: "The Silent Patient",
+        author: "Alex Michaelides",
+        image: "https://covers.openlibrary.org/b/id/9250046-L.jpg"
+      },
+      {
+        title: "Where the Crawdads Sing",
+        author: "Delia Owens",
+        image: "https://covers.openlibrary.org/b/id/10415041-L.jpg"
+      },
+      {
+        title: "The Alchemist",
+        author: "Paulo Coelho",
+        image: "https://covers.openlibrary.org/b/id/8106660-L.jpg"
+      },
+      {
+        title: "Atomic Habits",
+        author: "James Clear",
+        image: "https://covers.openlibrary.org/b/id/10594758-L.jpg"
+      },
+      {
+        title: "Becoming",
+        author: "Michelle Obama",
+        image: "https://covers.openlibrary.org/b/id/9253384-L.jpg"
+      },
+      {
+        title: "Educated",
+        author: "Tara Westover",
+        image: "https://covers.openlibrary.org/b/id/8942855-L.jpg"
+      },
+      {
+        title: "The Subtle Art of Not Giving a F*ck",
+        author: "Mark Manson",
+        image: "https://covers.openlibrary.org/b/id/8377221-L.jpg"
+      },
+      {
+        title: "Rich Dad Poor Dad",
+        author: "Robert T. Kiyosaki",
+        image: "https://covers.openlibrary.org/b/id/9873104-L.jpg"
+      },
+      {
+        title: "The 5 AM Club",
+        author: "Robin Sharma",
+        image: "https://covers.openlibrary.org/b/id/10050641-L.jpg"
+      },
+      {
+        title: "It Ends With Us",
+        author: "Colleen Hoover",
+        image: "https://covers.openlibrary.org/b/id/12264044-L.jpg"
+      },
+      {
+        title: "It Starts With Us",
+        author: "Colleen Hoover",
+        image: "https://covers.openlibrary.org/b/id/12850480-L.jpg"
+      },
+      {
+        title: "The Book Thief",
+        author: "Markus Zusak",
+        image: "https://covers.openlibrary.org/b/id/8225631-L.jpg"
+      },
+      {
+        title: "A Man Called Ove",
+        author: "Fredrik Backman",
+        image: "https://covers.openlibrary.org/b/id/8228324-L.jpg"
+      },
+      {
+        title: "The Midnight Library",
+        author: "Matt Haig",
+        image: "https://covers.openlibrary.org/b/id/10643066-L.jpg"
+      },
+      {
+        title: "Verity",
+        author: "Colleen Hoover",
+        image: "https://covers.openlibrary.org/b/id/12870890-L.jpg"
+      },
+      {
+        title: "Ugly Love",
+        author: "Colleen Hoover",
+        image: "https://covers.openlibrary.org/b/id/11124090-L.jpg"
+      },
+      {
+        title: "Reminders of Him",
+        author: "Colleen Hoover",
+        image: "https://covers.openlibrary.org/b/id/12871635-L.jpg"
+      },
+      {
+        title: "1984",
+        author: "George Orwell",
+        image: "https://covers.openlibrary.org/b/id/7222246-L.jpg"
+      },
+      {
+        title: "Brave New World",
+        author: "Aldous Huxley",
+        image: "https://covers.openlibrary.org/b/id/8775704-L.jpg"
+      },
+      {
+        title: "The Catcher in the Rye",
+        author: "J.D. Salinger",
+        image: "https://covers.openlibrary.org/b/id/8231856-L.jpg"
+      },
+      {
+        title: "The Great Gatsby",
+        author: "F. Scott Fitzgerald",
+        image: "https://covers.openlibrary.org/b/id/7222246-L.jpg"
+      },
+      {
+        title: "To Kill a Mockingbird",
+        author: "Harper Lee",
+        image: "https://covers.openlibrary.org/b/id/8225263-L.jpg"
+      },
+      {
+        title: "The Hobbit",
+        author: "J.R.R. Tolkien",
+        image: "https://covers.openlibrary.org/b/id/6979861-L.jpg"
+      },
+      {
+        title: "The Fellowship of the Ring",
+        author: "J.R.R. Tolkien",
+        image: "https://covers.openlibrary.org/b/id/8232002-L.jpg"
+      },
+      {
+        title: "Harry Potter and the Sorcerer's Stone",
+        author: "J.K. Rowling",
+        image: "https://covers.openlibrary.org/b/id/7984916-L.jpg"
+      },
+      {
+        title: "Harry Potter and the Chamber of Secrets",
+        author: "J.K. Rowling",
+        image: "https://covers.openlibrary.org/b/id/7984918-L.jpg"
+      },
+      {
+        title: "Harry Potter and the Prisoner of Azkaban",
+        author: "J.K. Rowling",
+        image: "https://covers.openlibrary.org/b/id/7984917-L.jpg"
+      },
+      {
+        title: "The Da Vinci Code",
+        author: "Dan Brown",
+        image: "https://covers.openlibrary.org/b/id/8091010-L.jpg"
+      },
+      {
+        title: "Angels & Demons",
+        author: "Dan Brown",
+        image: "https://covers.openlibrary.org/b/id/6979862-L.jpg"
+      },
+      {
+        title: "Inferno",
+        author: "Dan Brown",
+        image: "https://covers.openlibrary.org/b/id/8488947-L.jpg"
+      }
+    ];
+
+    const container = document.getElementById("books-container");
+
+    function borrowBook(book, btn) {
+      const borrowed = JSON.parse(localStorage.getItem("borrowedBooks")) || [];
+      if (!borrowed.some(b => b.title === book.title)) {
+        borrowed.push(book);
+        localStorage.setItem("borrowedBooks", JSON.stringify(borrowed));
+      }
+      btn.textContent = "Borrowed";
+      btn.disabled = true;
+      btn.style.backgroundColor = "#888";
+    }
+
+    books.forEach(book => {
+      const div = document.createElement("div");
+      div.className = "book";
+      div.innerHTML = `
+        <img src="${book.image}" alt="${book.title}">
+        <h4>${book.title}</h4>
+        <p>${book.author}</p>
+        <button class="borrow-btn">Borrow Book</button>
+      `;
+      const btn = div.querySelector(".borrow-btn");
+      btn.addEventListener("click", () => borrowBook(book, btn));
+      container.appendChild(div);
+    });
+  </script>
+
+</body>
+</html>

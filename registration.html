@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>User Registration</title>
+  <link rel="stylesheet" href="Styles.css"> <!-- Make sure the file exists -->
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+
+    nav ul {
+      list-style-type: none;
+      padding: 0;
+      display: flex;
+      gap: 20px;
+      background-color:  #2c3e50;
+      padding: 10px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: whitesmoke;
+    }
+
+    form, .chat-review, #registered-users, #review-list {
+      margin-top: 20px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 8px;
+      margin-top: 10px;
+    }
+
+    button {
+      margin-top: 10px;
+      padding: 10px 20px;
+    }
+
+    #registered-users p, #review-list p {
+      background-color: #e6e9e6;
+      padding: 8px;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="available.html">Available Books</a></li>
+      <li><a href="Borrowed.html">Borrowed Books</a></li>
+      <li><a href="Registration.html">Register / Chat</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <h2>Register as a Library User</h2>
+    <form id="register-form">
+      <input type="text" name="fullname" placeholder="Full Name" required><br>
+      <input type="email" name="email" placeholder="Email" required><br>
+      <input type="password" name="password" placeholder="Password" required><br>
+      <button type="submit">Register</button>
+    </form>
+
+    <div id="registered-users">
+      <h3>Registered Users:</h3>
+    </div>
+
+    <section class="chat-review">
+      <h3>Leave a Review or Message</h3>
+      <textarea id="review-text" placeholder="Write your review or feedback here..." required></textarea><br>
+      <button id="submit-review" type="button">Submit</button>
+    </section>
+
+    <div id="review-list">
+      <h3>User Reviews:</h3>
+    </div>
+  </main>
+
+  <script>
+    const form = document.getElementById('register-form');
+    const registeredList = document.getElementById('registered-users');
+
+    // Load previous users from localStorage on page load
+    window.onload = function() {
+      const users = JSON.parse(localStorage.getItem('users')) || [];
+      users.forEach(user => {
+        const entry = document.createElement('p');
+        entry.textContent = `User Registered: ${user.fullName} (${user.email})`;
+        registeredList.appendChild(entry);
+      });
+
+      const reviews = JSON.parse(localStorage.getItem('reviews')) || [];
+      const reviewList = document.getElementById('review-list');
+      reviews.forEach(review => {
+        const entry = document.createElement('p');
+        entry.textContent = review;
+        reviewList.appendChild(entry);
+      });
+    };
+
+    // Handle user registration
+    form.addEventListener('submit', function(event) {
+      event.preventDefault();
+
+      const fullName = event.target.fullname.value;
+      const email = event.target.email.value;
+
+      let users = JSON.parse(localStorage.getItem('users')) || [];
+      users.push({ fullName, email });
+      localStorage.setItem('users', JSON.stringify(users));
+
+      const entry = document.createElement('p');
+      entry.textContent = `User Registered: ${fullName} (${email})`;
+      registeredList.appendChild(entry);
+
+      form.reset();
+    });
+
+    // Handle review submission
+    document.getElementById('submit-review').addEventListener('click', function() {
+      const reviewInput = document.getElementById('review-text');
+      const reviewText = reviewInput.value.trim();
+
+      if (reviewText === '') return;
+
+      let reviews = JSON.parse(localStorage.getItem('reviews')) || [];
+      reviews.push(reviewText);
+      localStorage.setItem('reviews', JSON.stringify(reviews));
+
+      const reviewList = document.getElementById('review-list');
+      const entry = document.createElement('p');
+      entry.textContent = reviewText;
+      reviewList.appendChild(entry);
+
+      reviewInput.value = '';
+    });
+  </script>
+
+</body>
+</html>
